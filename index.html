@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,500;1,600;1,700&display=swap">
-<link rel="stylesheet" href="css/estilo.css?v=18">
+<link rel="stylesheet" href="css/estilo.css?v=63">
 <noscript><style>.carla{opacity:1!important}</style></noscript>
 </head>
 <body>
@@ -36,13 +36,8 @@
     <a class="gear" href="#contato" data-g="04"><b>04</b><span>Contato</span></a>
   </nav>
   <div class="tools">
-    <button class="ib" id="themeBtn" type="button" aria-pressed="false" aria-label="Mudar para o tema branco e roxo" title="Tema claro / escuro">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moonMask"><rect width="24" height="24" fill="#fff"/><circle class="moon-cut" cx="26" cy="2" r="6" fill="#000"/></mask><circle class="sun" cx="12" cy="12" r="4.6" mask="url(#moonMask)"/><g class="rays"><path d="M12 1.6v2.3M12 20.1v2.3M1.6 12h2.3M20.1 12h2.3M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g></svg>
-    </button>
-    <button class="ib" id="snd" type="button" aria-pressed="false" aria-label="Ligar o som do motor" title="som do motor">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
-    </button>
-    <button class="horn" id="hornBtn" type="button" data-mag><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2" class="f"/></svg><span class="bw" role="img" aria-label="bibi"><span aria-hidden="true">b</span><span class="bw__i" aria-hidden="true">&#305;<i></i></span><span aria-hidden="true">b</span><span class="bw__i" aria-hidden="true">&#305;<i class="b2"></i></span></span></button>
+    <button class="troca" id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Tema roxo" title="Trocar tema: vermelho / roxo"><canvas width="96" height="40" aria-hidden="true"></canvas></button>
+    <button class="horn" id="hornBtn" type="button" aria-label="Buzinar" title="Buzinar (tecla B)" data-mag><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2" class="f"/></svg></button>
   </div>
 </header>
 
@@ -67,7 +62,7 @@
 
       <div class="stage-wrap" id="stageWrap">
         <div class="ghost" aria-hidden="true"><span class="bw" role="img" aria-label="bibi"><span aria-hidden="true">b</span><span class="bw__i" aria-hidden="true">&#305;<i></i></span><span aria-hidden="true">b</span><span class="bw__i" aria-hidden="true">&#305;<i class="b2"></i></span></span></div>
-        <!-- Carla Veloso em camadas vetoriais (corpo, aros, pálpebras, faróis) + fumaça atrás e na frente. -->
+        <!-- Carla Veloso em camadas vetoriais (corpo, aros, faróis) + fumaça atrás e na frente. -->
         <div class="stage" id="stage">
           <div class="fumaca" id="fumacaAtras" aria-hidden="true"></div>
           <div class="carla" id="carla" aria-hidden="true" style="opacity:.01">
@@ -85,13 +80,6 @@
               <svg class="carla__camada" viewBox="0 0 1406 622">
                 <!-- aro da frente inteiro (com a porca); parado ele cai sempre em volta completa, igual ao desenho original -->
                 <g transform="matrix(82.978637 -1.883049 3.448475 151.960877 273.000000 434.000000)"><g class="carla__aro" id="aroF"><image href="img/carla/aro.webp?v=18" transform="matrix(0.012045 0.000149 -0.000273 0.006577 -3.169680 -2.895276)" x="118" y="279" width="310" height="310"/><image class="carla__roxa" href="img/carla/aro-roxo.webp?v=18" transform="matrix(0.012045 0.000149 -0.000273 0.006577 -3.169680 -2.895276)" x="118" y="279" width="310" height="310"/></g></g>
-              </svg>
-              <svg class="carla__camada carla__olhos" viewBox="0 0 1406 622">
-                <defs>
-                  <clipPath id="cOlho"><path d="M515.0 172.2 L519.0 160.5 L523.0 157.2 L527.0 155.2 L531.0 153.2 L535.0 152.2 L539.0 148.8 L543.0 147.8 L547.0 145.8 L551.0 144.5 L555.0 143.5 L559.0 142.8 L563.0 141.5 L567.0 140.8 L571.0 140.5 L575.0 139.5 L579.0 139.5 L583.0 139.2 L587.0 138.8 L591.0 138.5 L595.0 138.5 L599.0 139.5 L603.0 139.5 L607.0 139.5 L611.0 140.5 L615.0 140.5 L619.0 140.5 L623.0 141.8 L627.0 142.8 L631.0 143.2 L635.0 143.2 L639.0 144.8 L643.0 145.2 L647.0 146.5 L651.0 146.8 L655.0 146.8 L659.0 149.5 L663.0 149.8 L667.0 152.2 L671.0 153.5 L675.0 155.2 L679.0 157.2 L683.0 157.8 L687.0 159.2 L691.0 159.2 L695.0 160.5 L699.0 160.8 L703.0 161.5 L707.0 160.5 L711.0 160.2 L715.0 159.5 L719.0 160.5 L723.0 159.5 L727.0 159.2 L731.0 157.5 L735.0 157.5 L739.0 157.5 L743.0 157.2 L747.0 156.5 L751.0 156.5 L755.0 155.5 L759.0 155.5 L763.0 155.5 L767.0 156.2 L771.0 156.5 L775.0 157.2 L779.0 157.5 L783.0 156.8 L787.0 157.5 L791.0 157.5 L795.0 158.2 L799.0 158.5 L803.0 158.5 L807.0 159.8 L811.0 160.2 L815.0 162.5 L819.0 162.2 L823.0 163.5 L827.0 164.2 L831.0 165.2 L835.0 167.2 L839.0 168.8 L843.0 170.8 L847.0 173.5 L851.0 174.8 L855.0 177.2 L859.0 179.8 L863.0 182.5 L867.0 188.5 L871.0 194.5 L875.0 201.5 L879.0 208.8 L881.0 211.8 L881.0 216.5 L879.0 216.5 L875.0 216.5 L871.0 216.5 L867.0 216.5 L863.0 216.5 L859.0 216.5 L855.0 216.5 L851.0 216.5 L847.0 216.5 L843.0 216.5 L839.0 216.5 L835.0 216.5 L831.0 216.5 L827.0 216.5 L823.0 216.5 L819.0 216.5 L815.0 216.5 L811.0 216.5 L807.0 216.5 L803.0 216.5 L799.0 216.5 L795.0 215.5 L791.0 215.5 L787.0 215.5 L783.0 215.5 L779.0 215.5 L775.0 215.5 L771.0 215.5 L767.0 215.5 L763.0 214.5 L759.0 214.5 L755.0 214.5 L751.0 214.5 L747.0 214.5 L743.0 214.5 L739.0 213.5 L735.0 213.5 L731.0 213.5 L727.0 213.5 L723.0 213.5 L719.0 213.5 L715.0 213.5 L711.0 213.5 L707.0 213.5 L703.0 213.5 L699.0 213.5 L695.0 213.5 L691.0 213.5 L687.0 213.5 L683.0 213.5 L679.0 213.5 L675.0 213.5 L671.0 213.5 L667.0 213.5 L663.0 213.5 L659.0 213.5 L655.0 213.5 L651.0 212.5 L647.0 212.5 L643.0 212.5 L639.0 212.5 L635.0 212.5 L631.0 212.5 L627.0 212.5 L623.0 212.5 L619.0 212.5 L615.0 212.5 L611.0 212.5 L607.0 212.5 L603.0 211.5 L599.0 211.5 L595.0 211.5 L591.0 211.5 L587.0 211.5 L583.0 211.5 L579.0 211.5 L575.0 211.5 L571.0 211.5 L567.0 211.5 L563.0 211.5 L559.0 211.5 L555.0 211.5 L551.0 211.5 L547.0 211.5 L543.0 211.5 L539.0 211.5 L535.0 210.5 L531.0 206.5 L527.0 204.5 L523.0 202.5 L519.0 199.5 L515.0 197.5Z"/></clipPath>
-                  <linearGradient id="cPalpebra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4554f"/><stop offset=".8" stop-color="#b8322d"/><stop offset="1" stop-color="#7c1411"/></linearGradient>
-                </defs>
-                <g clip-path="url(#cOlho)"><g class="carla__palpebra" id="carlaLid"><rect x="500" y="22" width="400" height="98" fill="url(#cPalpebra)"/><rect x="500" y="116" width="400" height="6" fill="#3b0907"/></g></g>
               </svg>
               <i class="carla__farol carla__farol--e"></i><i class="carla__farol carla__farol--d"></i>
             </div>
@@ -113,7 +101,7 @@
         <div class="stat">
           <div class="stat__top"><span class="stat__k">Back-end developer</span><span class="chip chip--go">Em formação</span></div>
           <div class="segs" data-fill="6"></div>
-          <div class="stat__n"><span>PHP · SQL</span><b>Estudando</b></div>
+          <div class="stat__n"><span>PHP · SQL · MariaDB</span><b>Estudando</b></div>
         </div>
         <div class="stat">
           <div class="stat__top"><span class="stat__k">Full-stack developer</span><span class="chip chip--ti">Próximo passo</span></div>
@@ -152,7 +140,7 @@
         <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg><span>Interfaces responsivas, do Figma ao código</span><em>front-end developer</em></li>
         <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg><span>Componentes em React + Tailwind</span><em>front-end developer</em></li>
         <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg><span>Lógica e interação com JavaScript</span><em>front-end developer</em></li>
-        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg><span>Back-end e banco de dados com PHP + SQL</span><em>em estudo</em></li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg><span>Back-end e banco de dados com PHP, SQL + MariaDB</span><em>em estudo</em></li>
         <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg><span>Versionamento e colaboração com Git e GitHub</span><em>ferramentas</em></li>
       </ul>
       </div>
@@ -170,7 +158,7 @@
       </div>
       <div class="card b-now rv d2" data-spot>
         <span class="lbl">estudando agora</span>
-        <span class="big">Back-end com PHP e SQL<small>O caminho para o full-stack.</small></span>
+        <span class="big">Back-end com PHP, SQL e MariaDB<small>O caminho para o full-stack.</small></span>
         <div class="meter"><i style="--w:60%"></i></div>
       </div>
       <div class="card b-he4rt rv d1" data-spot>
@@ -185,9 +173,6 @@
           <a class="go" href="https://heartdevs.com/" target="_blank" rel="noopener">Conhecer a He4rt <svg class="ico-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
         </div>
       </div>
-      <div class="card b-num rv d1" data-spot><span class="num" data-count="3">0</span><span class="lbl">projetos publicados</span></div>
-      <div class="card b-num rv d2" data-spot><span class="num" data-count="13">0</span><span class="lbl">tecnologias</span></div>
-      <div class="card b-num rv d3" data-spot><span class="num" data-count="1">0</span><span class="lbl">comunidade open source</span></div>
     </div>
   </div>
 </div></section>
@@ -217,11 +202,12 @@
       <div class="kit__hd"><i class="fls s" data-n="2"></i><h3>Back-end developer</h3></div>
       <p class="kit__sub">O que estou estudando agora para me tornar full-stack developer.</p>
       <ul class="tiles">
-        <li class="tile" style="--k:0"><img src="img/skills/php.svg" alt="" width="44" height="44"><span><b>PHP</b><small>Lógica no servidor</small></span><em class="warm">Em formação</em></li>
+        <li class="tile" style="--k:0"><img src="img/skills/php.svg" alt="" width="44" height="44"><span><b>PHP</b><small><span class="sigla">POO</span> · orientação a objetos</small></span><em class="warm">Em formação</em></li>
         <li class="tile" style="--k:1"><img src="img/skills/sql.svg" alt="" width="44" height="44"><span><b>SQL</b><small>Banco de dados</small></span><em class="warm">Em formação</em></li>
-        <li class="tile" style="--k:2"><img src="img/skills/python.svg" alt="" width="44" height="44"><span><b>Python</b><small>Lógica e scripts, aprendido fora do curso</small></span><span></span></li>
+        <li class="tile" style="--k:2"><img src="img/skills/mariadb.svg" alt="" width="44" height="44"><span><b>MariaDB</b><small>Banco de dados relacional</small></span><em class="warm">Em formação</em></li>
+        <li class="tile" style="--k:3"><img src="img/skills/python.svg" alt="" width="44" height="44"><span><b>Python</b><small>Lógica e scripts, aprendido fora do curso</small></span><span></span></li>
       </ul>
-      <div class="kit__ft"><div><span>03 tecnologias</span><b>Em formação</b></div><div class="meter"><i style="--w:60%"></i></div></div>
+      <div class="kit__ft"><div><span>04 tecnologias</span><b>Em formação</b></div><div class="meter"><i style="--w:60%"></i></div></div>
     </article>
     <article class="card rv d2" data-spot>
       <i class="scan" aria-hidden="true"></i>
@@ -233,8 +219,9 @@
         <li class="tile" style="--k:2"><img src="img/skills/github.svg" alt="" width="44" height="44"><span><b>GitHub</b><small>Repositórios e pull requests</small></span><span></span></li>
         <li class="tile" style="--k:3"><img src="img/skills/postman.svg" alt="" width="44" height="44"><span><b>Postman</b><small>Testes de API</small></span><span></span></li>
         <li class="tile" style="--k:4"><img src="img/skills/vs-code.svg" alt="" width="44" height="44"><span><b>VS Code</b><small>Editor do dia a dia</small></span><span></span></li>
+        <li class="tile" style="--k:5"><img src="img/skills/claude.svg" alt="" width="44" height="44"><span><b>Claude</b><small>IA como apoio no código</small></span><span></span></li>
       </ul>
-      <div class="kit__ft"><div><span>05 ferramentas</span><b>Uso diário</b></div><div class="meter"><i style="--w:90%"></i></div></div>
+      <div class="kit__ft"><div><span>06 ferramentas</span><b>Uso diário</b></div><div class="meter"><i style="--w:90%"></i></div></div>
     </article>
   </div>
 </div></section>
@@ -329,6 +316,8 @@
 </aside>
 <div class="shift" id="shift" aria-hidden="true"><span id="shiftG">D</span></div>
 
-<script src="js/script.js?v=18"></script>
+<script src="js/interruptor.js?v=33"></script>
+<script src="js/script.js?v=44"></script>
+<script src="js/rolagem.js?v=37"></script>
 </body>
 </html>
