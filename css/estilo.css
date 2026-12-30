@@ -87,6 +87,7 @@ body.bi1 .bw__i i:not(.b2),body.bi2 .bw__i i.b2{opacity:1; filter:brightness(1.9
   transform:translateY(-110%); transition:transform .8s var(--ease) .2s}
 body.is-live .nav{transform:none}
 .nav.is-hidden{transform:translateY(-110%); transition-delay:0s}
+.nav.is-hidden .bw__i i{animation-play-state:paused}
 .brand{display:flex; align-items:center; gap:10px}
 .brand strong{display:block; line-height:1}
 .brand .bw{font-size:36px; color:var(--tx); margin-top:-6px; transition:transform .5s var(--ease)}
@@ -118,8 +119,11 @@ body.is-live .nav{transform:none}
 @media (max-width:920px){.hg{grid-template-columns:1fr}}
 .pill{display:inline-flex; align-items:center; gap:10px; padding:7px 14px 7px 10px; border:1px solid rgba(47,191,113,.4); border-radius:999px;
   background:rgba(47,191,113,.08); font:italic 500 .68rem var(--mono); letter-spacing:.14em; text-transform:lowercase; color:var(--ok-tx)}
-.pill i{width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 0 rgba(47,191,113,.6); animation:ping 1.8s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 9px rgba(47,191,113,0)} 100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
+.pill i{width:8px; height:8px; border-radius:50%; background:var(--ok)}
+/* A onda do ponto verde usa só escala e opacidade: a placa de vídeo anima sozinha, sem repintar. */
+.pill i,.live i{position:relative}
+.pill i::after,.live i::after{content:""; position:absolute; inset:0; border-radius:50%; background:rgba(47,191,113,.6); animation:ping 1.8s infinite}
+@keyframes ping{70%,100%{transform:scale(3.4); opacity:0}}
 .kick{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; margin-bottom:22px}
 .tag{display:inline-flex; gap:10px; align-items:center; font:italic .7rem var(--mono); letter-spacing:.22em; text-transform:lowercase; color:var(--ac2)}
 .tag b{background:var(--ac); color:#fff; padding:3px 12px; border-radius:8px; transform:skewX(-12deg); letter-spacing:.1em}
@@ -288,12 +292,10 @@ body.is-live .segs i.f{background:var(--ac); box-shadow:0 0 8px var(--glow); tra
 .deliver span{font-size:.95rem} .deliver em{margin-left:auto; font:italic .62rem var(--mono); letter-spacing:.14em; text-transform:lowercase; color:var(--mu2); white-space:nowrap}
 .bento{display:grid; grid-template-columns:repeat(6,1fr); gap:12px}
 .bento .card{padding:22px 24px; display:flex; flex-direction:column; gap:10px; min-height:132px}
-.b-goal{grid-column:span 6} .b-edu{grid-column:span 3} .b-now{grid-column:span 3}
+.b-edu{grid-column:span 3} .b-now{grid-column:span 3}
 @media (max-width:560px){.b-edu,.b-now{grid-column:span 6}}
 .big{font:italic 700 clamp(1.25rem,2vw,1.6rem)/1.15 var(--sans); letter-spacing:0}
 .big small{display:block; margin-top:6px; font:italic 400 .86rem var(--body); color:var(--mu); letter-spacing:0}
-.b-goal .big{font-size:clamp(1.4rem,2.6vw,2.1rem); font-style:italic; text-transform:lowercase}
-.b-goal .row{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px}
 .meter{height:6px; border-radius:6px; background:rgba(var(--fg-rgb),.07); overflow:hidden; margin-top:auto}
 .meter i{display:block; height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg,var(--ac),var(--ac2)); box-shadow:0 0 10px var(--glow); transition:width 1.6s var(--ease) .3s}
 .is-in .meter i{width:var(--w)}
@@ -372,7 +374,7 @@ body.is-live .segs i.f{background:var(--ac); box-shadow:0 0 8px var(--glow); tra
 .media:hover .shot::after{transform:translateX(120%)}
 .live{position:absolute; left:14px; bottom:14px; z-index:2; display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px;
   background:rgba(0,0,0,.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.14); color:#fff; font:italic 500 .62rem var(--mono); letter-spacing:.16em; text-transform:lowercase}
-.live i{width:7px; height:7px; border-radius:50%; background:var(--ok); animation:ping 1.8s infinite}
+.live i{width:7px; height:7px; border-radius:50%; background:var(--ok)}
 .open{position:absolute; right:14px; bottom:14px; z-index:2; display:inline-flex; align-items:center; gap:6px; padding:9px 15px; border-radius:999px; background:var(--ac); color:#fff; font:italic 700 .66rem var(--mono);
   letter-spacing:.14em; text-transform:lowercase; opacity:0; transform:translateY(10px); transition:.35s var(--ease)}
 .media:hover .open{opacity:1; transform:none}
@@ -417,7 +419,7 @@ footer button:hover{border-color:var(--ac); background:var(--soft)}
 
 
 /* ---------- HUD (telemetria de rolagem) ---------- */
-.hud{position:fixed; right:clamp(14px,2.4vw,28px); bottom:clamp(46px,4.6vw,62px); z-index:65; width:92px; height:92px; pointer-events:none;
+.hud{position:fixed; right:clamp(14px,2.4vw,28px); bottom:clamp(46px,4.6vw,62px); z-index:65; width:92px; height:92px; pointer-events:none; contain:size layout style;
   opacity:0; transform:translateY(18px) scale(.9); transition:opacity .6s var(--ease) 1s, transform .6s var(--ease) 1s}
 body.is-live .hud{opacity:1; transform:none}
 .hud svg{width:100%; height:100%; overflow:visible}
@@ -480,6 +482,10 @@ body.bi1 .honk .bw__i i:not(.b2),body.bi2 .honk .bw__i i.b2{opacity:1; filter:br
 
 /* ---------- Sobre mim: anel 3D de cartões ---------- */
 .about--anel{align-items:center; row-gap:clamp(18px,3.4vh,28px)}
+.about--anel .about__txt{grid-column:1/-1}
+/* Título e texto formam um bloco só. */
+.about__bloco .head{margin-bottom:clamp(20px,3vh,28px)}
+@media (min-width:761px){.about--anel .about__pitch{max-width:900px; font-size:clamp(1.15rem,1.7vw,1.5rem)}}
 .anel{grid-column:1/-1; min-width:0; margin-top:clamp(20px,5vh,44px)}
 .anel .bento{margin-top:26px}
 .anel--preso .anel__palco{position:sticky}
@@ -520,7 +526,7 @@ body.bi1 .honk .bw__i i:not(.b2),body.bi2 .honk .bw__i i.b2{opacity:1; filter:br
 /* ---------- Projetos em carrossel; no celular, uma pilha ---------- */
 .palco{display:contents}
 .conta--pj{display:none}
-.carrossel .stack{display:block; height:280vh}
+.carrossel .stack{display:block; height:363vh}
 .carrossel .palco{position:sticky; top:0; height:100vh; display:grid; grid-template-columns:minmax(0,1fr); align-items:center; perspective:1700px; padding-top:40px}
 .carrossel .pj{position:relative; top:0; grid-area:1/1; transform-origin:50% 50%; will-change:translate,rotate,opacity}
 .carrossel .conta--pj{position:absolute; left:0; right:0; bottom:3vh; display:flex; align-items:baseline; z-index:20; pointer-events:none}

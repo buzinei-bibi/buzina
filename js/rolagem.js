@@ -27,7 +27,7 @@ var about=$('.about'),anel=novo('anel','<div class="anel__palco"><ul class="anel
   var forma=$$('.b-edu,.b-now',about).map(function(e){var li=cria('');while(e.firstChild)li.appendChild(e.firstChild);e.remove();return li});
   cartoes=ways.concat(forma,faz);cartoes.forEach(function(c){aRoda.appendChild(c)});
   $$('.about__blk',about).forEach(function(e){e.remove()});
-  var baixo=novo('bento');baixo.appendChild($('.b-he4rt',about));about.classList.add('about--anel');about.appendChild(anel);anel.firstChild.appendChild(baixo);$('.b-he4rt',baixo).classList.add('is-in');   /* a comunidade anda junto com os cartões: a distância é sempre a mesma */
+  var baixo=novo('bento');baixo.appendChild($('.b-he4rt',about));about.classList.add('about--anel');about.appendChild(anel);anel.firstChild.appendChild(baixo);$$('.bento',about).forEach(function(e){if(!e.children.length)e.remove()});$('.b-he4rt',baixo).classList.add('is-in');   /* a comunidade anda junto com os cartões: a distância é sempre a mesma */
 })();
 var aAnim=[],aAberto=false,aP=0,aCurso=1,aTopo=0,aPilha=false,MIL=1000,aPalco=$('.anel__palco',anel);
 function medirAnel(){
@@ -84,7 +84,7 @@ function empilha(lista,t,H){
 /* A rolagem dá o destino, descendo ou subindo; o anel chega nele com inércia, então cada giro da rodinha do mouse vira um deslize contínuo. */
 function conduz(dt){
   if(!aAnim.length&&!aPilha)return;
-  var alvo=aPilha?clamp((scrollY-anel.y+aTopo)/(aCurso-70),0,1):clamp((scrollY-anel.y+aTopo+vh*.45)/(aCurso*.96+vh*.45),0,1);
+  var alvo=aPilha?clamp((rolou-anel.y+aTopo)/(aCurso-70),0,1):clamp((rolou-anel.y+aTopo+vh*.45)/(aCurso*.96+vh*.45),0,1);
   if(alvo===aP)return;
   aP=Math.abs(alvo-aP)>.6?alvo:lerp(aP,alvo,1-Math.exp(-dt*(aPilha?12:6.5)));if(Math.abs(alvo-aP)<.0015)aP=alvo;
   if(aPilha)poePilha();else poeAnel();
@@ -108,7 +108,7 @@ function cenaOrbita(y){
 }
 
 /* ========================= Projetos: carrossel no computador, pilha no celular ========================= */
-var stack=$('#stack'),pjs=$$('.pj'),palco=novo('palco'),carrossel=false,barra=novo('conta conta--pj','<b>01</b>/03<i><em></em></i>');
+var stack=$('#stack'),pjs=$$('.pj'),palco=novo('palco'),carrossel=false,barra=novo('conta conta--pj','<b>01</b>/0'+pjs.length+'<i><em></em></i>');
 barra.setAttribute('aria-hidden','true');stack.appendChild(palco);pjs.forEach(function(e){palco.appendChild(e)});palco.appendChild(barra);
 var pConta=$('b',barra),pBarra=$('em',barra),pS=-1,pN=0,pMexe=0;
 /* As imagens são decodificadas antes de o carrossel chegar, para a primeira passada não engasgar. */
@@ -159,12 +159,14 @@ function medir(){
   medirAnel();medirPjs();
   cenas.forEach(function(c){var y=0,e=c[0];while(e){y+=e.offsetTop;e=e.offsetParent}c[0].y=y;c[0].h=c[0].offsetHeight});  ult=-1;
 }
+/* Posição guardada pelo evento de rolagem: ler scrollY no meio do quadro obrigaria o navegador a refazer o layout. */
+var rolou=scrollY;addEventListener('scroll',function(){rolou=scrollY},{passive:true});
 var suave=scrollY,ult=-1,ant=0,id=0;
 function quadro(now){
   var perto=cenas.some(function(c){return c[0].perto});id=perto?requestAnimationFrame(quadro):0;
   var dt=clamp((now-ant)/1000,.001,.05);ant=now;
-  suave=Math.abs(scrollY-suave)>vh*1.5?scrollY:lerp(suave,scrollY,1-Math.exp(-dt*16));   /* salto pelo menu: vai direto */
-  if(Math.abs(scrollY-suave)<.3)suave=scrollY;
+  suave=Math.abs(rolou-suave)>vh*1.5?rolou:lerp(suave,rolou,1-Math.exp(-dt*16));   /* salto pelo menu: vai direto */
+  if(Math.abs(rolou-suave)<.3)suave=rolou;
   if(suave!==ult){ult=suave;cenas.forEach(function(c){if(c[0].perto)c[1](suave)})}   /* parado não gasta nada */
   if(anel.perto)conduz(dt);
 }
@@ -175,7 +177,7 @@ if(window.ResizeObserver)new ResizeObserver(medir).observe($('#main'));
 var io=new IntersectionObserver(function(es){
   es.forEach(function(e){e.target.perto=e.isIntersecting});ult=-1;
   var perto=cenas.some(function(c){return c[0].perto});root.classList.toggle('em-cena',perto);
-  if(perto&&!id){suave=scrollY;ant=performance.now();id=requestAnimationFrame(quadro)}
+  if(perto&&!id){suave=rolou=scrollY;ant=performance.now();id=requestAnimationFrame(quadro)}
 },{rootMargin:'10% 0px'});
 cenas.forEach(function(c){io.observe(c[0])});
 /* Seção fora da tela: as animações em repetição dela pausam (antes dezenas rodavam sem ninguém ver). */

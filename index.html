@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,500;1,600;1,700&display=swap">
-<link rel="stylesheet" href="css/estilo.css?v=63">
+<link rel="stylesheet" href="css/estilo.css?v=81">
 <noscript><style>.carla{opacity:1!important}</style></noscript>
 </head>
 <body>
@@ -116,14 +116,15 @@
 
 <!-- ====================== SOBRE ====================== -->
 <section class="sec" id="sobre"><div class="wrap">
-  <header class="head">
-    <span class="head__i"><i class="fls" data-n="1"></i><span>perfil profissional</span></span>
-    <h2 data-split>Sobre mim</h2>
-  </header>
-
   <div class="about">
     <div class="about__txt">
-      <p class="about__pitch rv">Transformo layout em <b>produto de verdade</b>. Sou <b>formada em front-end</b> e é nessa área que busco minha vaga: interfaces bem construídas, do Figma ao código. Em paralelo, estudo back-end com o objetivo de me tornar <span class="nw">full-stack developer</span>.</p>
+      <div class="about__bloco">
+        <header class="head">
+        <span class="head__i"><i class="fls" data-n="1"></i><span>perfil profissional</span></span>
+        <h2 data-split>Sobre mim</h2>
+      </header>
+        <p class="about__pitch rv">Transformo layout em <b>produto de verdade</b>. Sou <b>formada em <span class="nw">front-end</span></b> e é nessa área que busco minha vaga: interfaces bem construídas, do Figma ao código. Em paralelo, estudo back-end com o objetivo de me tornar <span class="nw">full-stack developer</span>.</p>
+      </div>
 
       <div class="about__blk rv d1">
         <span class="lbl">como eu trabalho</span>
@@ -147,10 +148,6 @@
     </div>
 
     <div class="bento">
-      <div class="card b-goal rv" data-spot>
-        <span class="lbl">objetivo</span>
-        <span class="big">Atuar como <span class="nw">front-end developer</span> em estágio ou vaga júnior<small>Desenvolvendo interfaces responsivas e acessíveis em um time que valorize código bem feito.</small></span>
-      </div>
       <div class="card b-edu rv d1" data-spot>
         <span class="lbl">formação</span>
         <span class="big">Técnico em Informática para Internet<small>Ênfase em front-end developer · concluído.</small></span>
@@ -232,7 +229,7 @@
   <header class="head">
     <span class="head__i"><i class="fls" data-n="3"></i><span>projetos em destaque</span></span>
     <h2 data-split>Projetos</h2>
-    <p>Três projetos publicados e rodando. Passe o mouse para inspecionar e clique para abrir.</p>
+    <p>Quatro projetos publicados e rodando. Passe o mouse para inspecionar e clique para abrir.</p>
   </header>
 
   <div class="stack" id="stack">
@@ -287,6 +284,23 @@
         </div>
       </article>
     </div>
+    <div class="pj" style="--i:3">
+      <article class="card" data-spot>
+        <a class="media" href="https://buzinei-bibi.github.io/meus-jogos/" target="_blank" rel="noopener" aria-label="Abrir o Meus Jogos">
+          <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>buzinei-bibi.github.io/meus-jogos</span></div>
+            <div class="shot"><img src="img/projetos/meus-jogos.webp" alt="Home do Meus Jogos, com placar ao vivo e o próximo jogo de cada um dos quatro times" loading="lazy"></div></div>
+          <span class="live"><i></i>no ar</span><span class="open">abrir site <svg class="ico-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+        </a>
+        <div class="pj__info">
+          <div class="pj__type"><i class="fls s" data-n="4"></i><span class="lbl">Agenda esportiva · JavaScript puro</span></div>
+          <h3>Meus Jogos</h3>
+          <p>Agenda diária do Flamengo, Manchester City, Real Madrid e Borussia Dortmund: jogos de hoje, próximas partidas, resultados e classificação em uma só tela.</p>
+          <ul class="feats"><li>Placar ao vivo com dados da ESPN</li><li>Filtro e cores de cada time</li><li>Classificação dos campeonatos</li></ul>
+          <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Python</li></ul>
+          <a class="go" href="https://buzinei-bibi.github.io/meus-jogos/" target="_blank" rel="noopener">ver projeto <svg class="ico-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+        </div>
+      </article>
+    </div>
   </div>
 </div></section>
 
@@ -317,7 +331,7 @@
 <div class="shift" id="shift" aria-hidden="true"><span id="shiftG">D</span></div>
 
 <script src="js/interruptor.js?v=33"></script>
-<script src="js/script.js?v=44"></script>
-<script src="js/rolagem.js?v=37"></script>
+<script src="js/script.js?v=48"></script>
+<script src="js/rolagem.js?v=41"></script>
 </body>
 </html>

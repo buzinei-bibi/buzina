@@ -209,8 +209,11 @@ addEventListener('keydown',function(e){if((e.key==='b'||e.key==='B')&&!e.ctrlKey
 
 /* ========================= Loop principal ========================= */
 var hudFill=$('#hudFill'),hudNeedle=$('#hudNeedle'),hudNum=$('#hudNum'),hudGear=$('#hudGear'),hudDrs=$('#hudDrs'),lamps=$$('#lamps i'),pjs=$$('.pj');
-var GE=['N','1','2','3','4','5','6'],lastY=scrollY,shown=0,boost=0,lastT=performance.now();
+var GE=['N','1','2','3','4','5','6'],lastY=scrollY,rolou=scrollY,vezTexto=0,shown=0,boost=0,lastT=performance.now();
+/* Posição guardada pelo evento de rolagem: ler scrollY no meio do quadro obrigaria o navegador a recalcular tudo. */
+addEventListener('scroll',function(){rolou=scrollY},{passive:true});
 function revBurst(){boost=160}
+var posto={};function poe(chave,valor,escreve){if(posto[chave]!==valor){posto[chave]=valor;escreve(valor)}}
 var mqDesk=matchMedia('(min-width: 901px)');
 /* Medidas guardadas: só refaz quando a página muda de tamanho, em vez de medir tudo a cada quadro. */
 var docH=0,secY=[],refaz=true,vistoY=-1,vistoK=-1;
@@ -219,18 +222,19 @@ if(window.ResizeObserver)new ResizeObserver(function(){refaz=true}).observe($('#
 (function loop(now){
   requestAnimationFrame(loop);
   var dt=Math.min(now-lastT,64);lastT=now;
-  var y=scrollY,d=y-lastY;lastY=y;boost*=.92;shown=lerp(shown,clamp(Math.abs(d)*2.1+boost,0,260),.14);var k=Math.round(shown);
+  var y=rolou,d=y-lastY;lastY=y;boost*=.92;shown=lerp(shown,clamp(Math.abs(d)*2.1+boost,0,260),.14);var k=Math.round(shown);
   if(refaz){refaz=false;vistoY=-1;docH=root.scrollHeight-innerHeight;secY=secs.map(function(s){return s?s.getBoundingClientRect().top+y:1e9})}
   if(y===vistoY&&k===vistoK&&shown<.5&&!shifting)return;   /* parado: nada a fazer */
   vistoY=y;vistoK=k;
   var p=docH>0?clamp(y/docH,0,1):0;
-  hudFill.style.strokeDashoffset=236-236*p;hudNeedle.style.transform='rotate('+(-135+shown/260*270)+'deg)';hudNum.textContent=k;
-  hudGear.textContent=GE[k<3?0:Math.min(6,1+Math.floor(k/45))];hudDrs.classList.toggle('on',k>200);
-  for(var i=0;i<lamps.length;i++)lamps[i].classList.toggle('on',p>i/lamps.length+.001);
+  /* Só escreve o que mudou: texto igual reescrito também custaria um layout inteiro por quadro. */
+  poe('f',Math.round(236-236*p),function(v){hudFill.style.strokeDashoffset=v});poe('a',Math.round(-135+shown/260*270),function(v){hudNeedle.style.transform='rotate('+v+'deg)'});if(now-vezTexto>90||k<1){vezTexto=now;poe('k',k,function(v){hudNum.textContent=v})}   /* o número troca umas 11 vezes por segundo: o olho não lê mais que isso */
+  poe('g',GE[k<3?0:Math.min(6,1+Math.floor(k/45))],function(v){hudGear.textContent=v});poe('d',k>200,function(v){hudDrs.classList.toggle('on',v)});
+  poe('l',Math.ceil((p-.001)*lamps.length),function(v){for(var i=0;i<lamps.length;i++)lamps[i].classList.toggle('on',i<v)});
   /* Cartões de projeto empilhando. */
   if(mqDesk.matches&&!REDUCED&&!root.classList.contains('carrossel')){for(var j=0;j<pjs.length-1;j++){var nr=pjs[j+1].getBoundingClientRect(),cr=pjs[j].getBoundingClientRect();
       var q=clamp((cr.bottom-nr.top)/cr.height,0,1);pjs[j].style.transform='scale('+(1-q*.06).toFixed(4)+')';pjs[j].style.filter='brightness('+(1-q*.45).toFixed(3)+')'}}
-  else pjs.forEach(function(e){e.style.transform='';e.style.filter=''});
+  else poe('c',root.classList.contains('carrossel')+'|'+mqDesk.matches,function(){pjs.forEach(function(e){e.style.transform='';e.style.filter=''})});
   if(!shifting){var best=0;for(var s=0;s<secs.length;s++)if(secY[s]-y<=innerHeight*.45)best=s;if(!gears[best].classList.contains('on'))setActive(best)}
 })(performance.now());
 
